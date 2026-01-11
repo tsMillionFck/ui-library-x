@@ -1,0 +1,488 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Space+Grotesk:wght@300;700&family=Playfair+Display:ital,wght@1,400&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Custom Colors */
+  --color-neo: #e0e0e0;
+
+  /* Custom Shadows */
+  --shadow-neo-flat: 15px 15px 30px #bebebe, -15px -15px 30px #ffffff;
+  --shadow-neo-pressed: inset 5px 5px 10px #bebebe, inset -5px -5px 10px #ffffff;
+  --shadow-neo-btn: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* --- STRUCTURALISTS --- */
+/* Swiss Style */
+/* Swiss Style Poster */
+.swiss-poster {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  gap: 0;
+  width: 400px;
+  min-height: 600px;
+  border: 4px solid #000;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 10px 10px 0px #000;
+  position: relative;
+  overflow: hidden;
+}
+.swiss-poster:hover {
+  transform: translateY(-5px);
+  box-shadow: 15px 15px 0px #000;
+}
+.swiss-block {
+  padding: 24px;
+  border-right: 4px solid #000;
+  border-bottom: 4px solid #000;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.swiss-title {
+  grid-column: 1 / -1;
+  font-family: "Helvetica Neue", "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 5rem;
+  letter-spacing: -4px;
+  line-height: 0.85;
+  padding: 30px;
+  border-bottom: 4px solid #000;
+  text-transform: uppercase;
+  background: #ffffff;
+  color: #000;
+  hyphens: auto;
+  word-break: break-all;
+}
+.swiss-rotator {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  border-right: none; /* Last col */
+  background: #ff3b30;
+  color: #fff;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 3rem;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.swiss-meta {
+  grid-column: 1 / span 2;
+  font-size: 1.2rem;
+  background: #fff;
+}
+.swiss-desc {
+  grid-column: 1 / span 3;
+  border-bottom: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  background: #fff;
+  padding: 40px;
+}
+/* Theme Variations */
+.swiss-theme-dark {
+  background: #111;
+  border-color: #f0f0f0;
+  box-shadow: 10px 10px 0px #f0f0f0;
+}
+.swiss-theme-dark .swiss-title {
+  background: #000;
+  color: #fff;
+  border-color: #f0f0f0;
+}
+.swiss-theme-dark .swiss-block {
+  border-color: #f0f0f0;
+  background: #222;
+  color: #f0f0f0;
+}
+.swiss-theme-dark .swiss-rotator {
+  background: #f0f0f0;
+  color: #000;
+}
+.swiss-theme-blue {
+  background: #e3f2fd;
+  border-color: #0d47a1;
+  box-shadow: 10px 10px 0px #0d47a1;
+}
+.swiss-theme-blue .swiss-title {
+  background: #0d47a1;
+  color: #fff;
+  border-color: #0d47a1;
+}
+.swiss-theme-blue .swiss-block {
+  border-color: #0d47a1;
+  background: #bbdefb;
+  color: #0d47a1;
+}
+.swiss-theme-blue .swiss-rotator {
+  background: #ff6f00;
+  color: white;
+}
+
+/* Bento Grid */
+.bento-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+}
+.bento-item {
+  background: #fff;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+.bento-item:hover {
+  transform: scale(1.02);
+}
+.bento-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.bento-tall {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+.bento-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+/* --- MORPHISMS --- */
+/* Glassmorphism Credit Card */
+.glass-credit-card {
+  width: 400px;
+  height: 240px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.glass-chip {
+  width: 50px;
+  height: 35px;
+  background: linear-gradient(135deg, #ddd 0%, #aaa 100%);
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+/* Neomorphism Thermostat */
+.neo-thermostat {
+  width: 420px;
+  background: #e0e0e0;
+  border-radius: 50px;
+  box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: 30px;
+}
+.neo-data-panel {
+  width: 100%;
+  margin-top: 10px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #e0e0e0;
+  box-shadow: inset 5px 5px 10px #bebebe, inset -5px -5px 10px #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.neo-stat-row {
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.neo-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+.neo-log-item {
+  font-size: 0.75rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.neo-log-item::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7e5f;
+}
+.neo-dial-container {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+.neo-dial-inner {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  box-shadow: inset 5px 5px 10px #bebebe, inset -5px -5px 10px #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+.neo-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff7e5f;
+  border-radius: 50%;
+  top: 25px;
+  box-shadow: 0 0 10px #ff7e5f;
+}
+.neo-controls {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: space-between;
+}
+.neo-btn-rect {
+  flex: 1;
+  padding: 15px;
+  border-radius: 20px;
+  background: #e0e0e0;
+  box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff;
+  color: #666;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.neo-btn-rect:active,
+.neo-btn-rect.active {
+  box-shadow: inset 4px 4px 8px #bebebe, inset -4px -4px 8px #ffffff;
+  color: #ff7e5f;
+}
+
+/* Claymorphism Profile */
+.clay-profile {
+  width: 400px;
+  background: #fff;
+  border-radius: 30px;
+  padding: 40px 20px;
+  box-shadow: 12px 12px 24px #cbd5e1, -12px -12px 24px #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+.clay-msg-area {
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  margin-top: 0;
+}
+.clay-msg-area.expanded {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 20px;
+}
+.clay-input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 15px;
+  border: none;
+  background: #f0f4f8;
+  box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+  margin-bottom: 10px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  color: #64748b;
+}
+.clay-avatar {
+  width: 100px;
+  height: 100px;
+  background: #ffd166;
+  border-radius: 50%;
+  box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.1),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.5),
+    8px 8px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+.clay-btn {
+  padding: 12px 30px;
+  background: #06d6a0;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  border: none;
+  box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.4), 6px 6px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.clay-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- EXTREMISTS --- */
+/* Brutalism Warning */
+.brutal-box {
+  background: #ff00ff;
+  border: 8px solid #000;
+  box-shadow: 16px 16px 0px #000;
+  width: 400px;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+.brutal-header {
+  background: #000;
+  color: #fff;
+  font-weight: 900;
+  padding: 10px 20px;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+}
+.brutal-body {
+  padding: 30px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.brutal-btn {
+  background: #ffff00;
+  border-top: 8px solid #000;
+  width: 100%;
+  padding: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.brutal-btn:hover {
+  background: #fff;
+}
+
+/* Skeuomorphism Radio */
+.skeuo-radio {
+  width: 340px;
+  background: url("https://www.transparenttextures.com/patterns/black-leather.png"),
+    linear-gradient(to bottom, #444, #222);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid #111;
+}
+.skeuo-screen {
+  background: #2a3a2a;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  height: 60px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #70ff70;
+  font-family: monospace;
+  text-shadow: 0 0 5px #70ff70;
+  font-size: 1.5rem;
+  border: 2px solid #111;
+}
+.skeuo-knob {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #666, #111);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  border: 1px solid #000;
+  position: relative;
+  cursor: pointer;
+}
+.skeuo-knob::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 4px;
+  height: 10px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+/* Paper Stack */
+.paper-stack {
+  position: relative;
+  width: 300px;
+}
+.paper-sheet {
+  background: #fffdf0;
+  padding: 30px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.2);
+  min-height: 200px;
+  font-family: "Courier New", monospace;
+  position: relative;
+  transition: transform 0.3s;
+}
+.paper-sheet:nth-child(1) {
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+.paper-sheet:nth-child(2) {
+  transform: rotate(1deg) translate(0, -5px);
+  z-index: 2;
+}
+.paper-sheet:nth-child(3) {
+  transform: rotate(0deg) translate(0, -10px);
+  z-index: 3;
+}
+.paper-sheet:hover:nth-child(3) {
+  transform: translate(0, -15px);
+}
